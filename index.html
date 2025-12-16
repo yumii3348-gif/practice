@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Interactive Webpage </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="myHeader">
+    <h1>Interactive JavaScript Webpage</h1>
+    <p>This page demonstrates various JavaScript functions</p>
+</header>
+
+<section id="section">
+    <h2>JavaScript Functions</h2>
+    
+    <!-- Day of the week -->
+    <div>
+        <p id="dayDisplay"></p>
+    </div>
+    
+    <!-- Highlight buttons -->
+    <div class="button-container">
+        <button onclick="highlightHeader()">Highlight header</button>
+        <button onclick="highlightFooter()">Highlight footer</button>
+        <button onclick="clearHighlight()">Clear highlight</button>
+    </div>
+    
+    <!-- Calculator -->
+    <div class="calculator">
+        <h3>Number Calculator</h3>
+        <p>Enter two numbers to calculate their sum:</p>
+        
+        <input type="number" id="num1" placeholder="First number">
+        <input type="number" id="num2" placeholder="Second number">
+        
+        <button onclick="calculateSum()">Get sum</button>
+        
+        <div class="result">
+            <p id="sumResult"></p>
+        </div>
+    </div>
+</section>
+
+<footer id="myFooter">
+    <p>JavaScript</p>
+</footer>
+
+<script>
+    function displayDay() {
+        const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const today = new Date();
+        const dayName = days[today.getDay()];
+        document.getElementById("dayDisplay").innerHTML = "Today is a " + dayName + "!";
+    }
+    displayDay();
+    
+    // Highlight functions
+    function highlightHeader() {
+        document.getElementById("myHeader").classList.add("highlighted");
+        document.getElementById("myHeader").classList.remove("highlighted-footer");
+    }
+    
+    function highlightFooter() {
+        document.getElementById("myFooter").classList.add("highlighted-footer");
+        document.getElementById("myFooter").classList.remove("highlighted");
+    }
+    
+    function clearHighlight() {
+        document.getElementById("myHeader").classList.remove("highlighted");
+        document.getElementById("myFooter").classList.remove("highlighted-footer");
+    }
+    
+    // Calculate sum function
+    function calculateSum() {
+        // Get values from input fields
+        const num1 = document.getElementById("num1").value;
+        const num2 = document.getElementById("num2").value;
+        
+        // Check if values are valid numbers
+        if (num1 === "" || num2 === "") {
+            document.getElementById("sumResult").innerHTML = "Please enter both numbers.";
+            return;
+        }
+        
+        // Convert to numbers and calculate sum
+        const number1 = parseFloat(num1);
+        const number2 = parseFloat(num2);
+        const sum = number1 + number2;
+        
+        // Display the result
+        document.getElementById("sumResult").innerHTML = 
+            "The sum of " + number1 + " and " + number2 + " is " + sum + ".";
+    }
+</script>
+</body>
+</html>
